@@ -1,0 +1,29 @@
+# Installs the tools from scratch on each supported system and tests them.
+name: Check setup
+on:
+  push:
+    paths: ["setup/**", "examples/**", ".github/workflows/**"]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 13 1 1,8 *"   # just before each semester
+permissions:
+  contents: read
+jobs:
+  setup:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-14, macos-15, macos-26, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash setup/install-tools.sh
+      - run: echo "$HOME/comporg-tools/bin" >> "$GITHUB_PATH"
+      - run: bash setup/check-tools.sh
+      - name: GTKWave and Surfer start
+        run: |
+          gtkwave --version
+          surfer --version
+        continue-on-error: true

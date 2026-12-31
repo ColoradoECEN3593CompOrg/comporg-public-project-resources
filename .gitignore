@@ -1,0 +1,7 @@
+*.o
+*.elf
+*.bin
+*.out
+*.vcd
+*.mem
+.DS_Store
