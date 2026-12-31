@@ -18,10 +18,12 @@ echo "System: $(uname -sm)"
 echo "Commands:"
 for c in riscv32-unknown-elf-as riscv32-unknown-elf-ld riscv32-unknown-elf-objdump \
          riscv32-unknown-elf-objcopy riscv32-unknown-elf-gdb qemu-system-riscv32 \
-         iverilog vvp verilator gtkwave surfer hexdump git; do
+         iverilog vvp verilator gtkwave hexdump git; do
   if p=$(command -v "$c"); then echo "  ok    $c ($p)"
   else echo "  FAIL  $c is not on your PATH"; fails=$((fails + 1)); fi
 done
+if p=$(command -v surfer); then echo "  ok    surfer ($p)"
+else echo "  note  surfer is not installed. Use gtkwave, or https://app.surfer-project.org"; fi
 
 cp "$here"/examples/riscv/hello.S "$here"/examples/counter/* "$work"
 cd "$work" || exit 1

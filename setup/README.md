@@ -83,7 +83,7 @@ The simulation prints `PASS`, and GTKWave opens. The first launch can take a lit
 | `qemu-system-riscv32` | [xPack QEMU](https://github.com/xpack-dev-tools/qemu-riscv-xpack) 9.2.4-1 | Running RISC-V programs |
 | `iverilog`, `vvp` | Icarus Verilog 13 development build, from [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build) 2025-10-08 | Simulating SystemVerilog |
 | `verilator` | 5.041 development build, from OSS CAD Suite | Finding mistakes in SystemVerilog |
-| `gtkwave`, `surfer` | GTKWave 3.4.0 and Surfer 0.4.0, from OSS CAD Suite | Viewing waveforms |
+| `gtkwave`, `surfer` | GTKWave 3.4.0 and Surfer 0.4.0, from OSS CAD Suite (no Surfer on Linux ARM) | Viewing waveforms |
 
 ## Troubleshooting
 
@@ -99,7 +99,7 @@ xattr -dr com.apple.quarantine ~/comporg-tools
 
 **GTKWave doesn't open on Windows.** Run `wsl --update` in PowerShell, then `wsl --shutdown`, and reopen Ubuntu. Windows 10 needs to be fully up to date for WSL to show windows.
 
-**GTKWave still doesn't open.** Run `surfer yourfile.vcd`, or open the file at [app.surfer-project.org](https://app.surfer-project.org/).
+**GTKWave still doesn't open.** Run `surfer yourfile.vcd` (not installed on Linux ARM), or open the file at [app.surfer-project.org](https://app.surfer-project.org/).
 
 **A different version runs.** `which iverilog` should print a path inside `comporg-tools`. If it doesn't, another copy comes first on your PATH.
 

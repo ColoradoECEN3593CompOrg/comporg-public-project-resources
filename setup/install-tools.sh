@@ -103,9 +103,15 @@ launcher() {  # launcher <command> <program> [default options]
   printf '#!/bin/sh\nexec "%s"%s "$@"\n' "$prog" "${*:+ $*}" > "$DEST/bin/$cmd"
   chmod +x "$DEST/bin/$cmd"
 }
-for t in iverilog vvp verilator gtkwave surfer; do
+for t in iverilog vvp verilator gtkwave; do
   launcher "$t" "$DEST/oss-cad-suite/bin/$t"
 done
+# The Linux ARM64 download does not include Surfer.
+if [ -x "$DEST/oss-cad-suite/bin/surfer" ]; then
+  launcher surfer "$DEST/oss-cad-suite/bin/surfer"
+else
+  rm -f "$DEST/bin/surfer"
+fi
 for t in objcopy objdump readelf nm size gdb; do
   launcher "riscv32-unknown-elf-$t" "$DEST/riscv-gcc/bin/riscv-none-elf-$t"
 done
